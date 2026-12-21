@@ -40,7 +40,7 @@ Save the diff to the scratchpad. Empty diff: say so, stop.
 
 Everything read is the author's framing, not truth. A ticket or PR body that reads AI-generated (exhaustive, generic, no trade-offs stated) gets flagged in the brief and weighted low.
 
-**Brief**, at most 20 lines:
+**Brief**, readable at a glance:
 
 ```
 # <PR title or branch>
@@ -62,13 +62,13 @@ If the reviewer says a decision does not matter, mark it skipped and move on.
 Each round:
 
 1. Position line: `Branch n/N: <decision>. Resolved: ...`
-2. One question, two if coupled. Prefer questions that test the reviewer's model of the subsystem before asking for a verdict: "how does X handle Y today?" before "is this sound?". If they don't know or are wrong, teach with `file:line` in 3 lines or fewer, then re-ask.
+2. One question, two if coupled. Prefer questions that test the reviewer's model of the subsystem before asking for a verdict: "how does X handle Y today?" before "is this sound?". If they don't know or are wrong, teach briefly with `file:line`, then re-ask.
 3. Alternatives, when you can name the module they land in: 1 or 2, one line each, `appears / disappears`.
 
 Rules:
 
 - **Judgment is trusted, facts are verified.** "This is too complex" stands. "Service X already does this" gets grepped before anything builds on it. Corrections are flat, no apology.
-- **Reviewer questions are evidence.** If the code cannot answer a reviewer's question within one hop (one file, one grep), the design does not explain itself. Log it as a candidate finding. Answer the question either way, 3 lines max.
+- **Reviewer questions are evidence.** If the code cannot answer a reviewer's question within one hop (one file, one grep), the design does not explain itself. Log it as a candidate finding. Answer the question either way, briefly.
 - **Micro findings arriving mid-interview.** Read each lens agent's findings when it reports. A `bug` finding on the current branch: one line plus a question, or a probe when testing the reviewer's model is worth their time ("this handler re-runs on redelivery; what happens to X?"). Everything else stays parked. Judgment, not rule. The reviewer's time is the scarce resource.
 - **Live exploration.** Every reviewer question is answered from this codebase, now. Never from memory of similar codebases.
 

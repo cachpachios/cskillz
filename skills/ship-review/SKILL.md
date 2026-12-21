@@ -1,6 +1,6 @@
 ---
 name: ship-review
-description: Turn code review findings that already exist in context into a posted GitHub PR review written in the user's voice. Grills the user finding-by-finding on severity and inclusion, re-verifies each finding against repo norms first, drafts short question-led comments, then posts with inline anchors after explicit approval. Use when findings from a review skill (thermo-nuclear-code-quality-review, quality-review, security-review, code-review) are in context and the user wants them turned into an actual PR review, or says "post this as a review", "comment these on the PR", "put this on github".
+description: Turn code review findings that already exist in context into a posted GitHub PR review written in the user's voice. Grills the user finding-by-finding on severity and inclusion, drafts short question-led comments, then posts with inline anchors after explicit approval. Use when findings from a review skill (thermo-nuclear-code-quality-review, quality-review, security-review, code-review) are in context and the user wants them turned into an actual PR review, or says "post this as a review", "comment these on the PR", "put this on github".
 ---
 
 # Ship Review
@@ -16,16 +16,16 @@ The user decides what ships. You supply context and a recommendation.
 - Use `AskUserQuestion`. Batch 1-3 findings per round, grouped by what couples them (same subsystem, same root cause). Provide a context ahead of the question to give altitude, as reviewer it is hard to know every line and its context of a large codebase.
 - Recommended option, if present, first, labelled `(Recommended)`.
 - Almost always offer "Drop it" as an option, with the honest case for dropping.
-- Give the context they may not have: what the mechanism is, what the blast radius is, whether it is pre-existing. Two or three sentences.
+- Give the context they may not have, briefly: what the mechanism is, what the blast radius is, whether it is pre-existing.
 - Offer severity _shapes_, not just yes/no: flag and ask if intentional / note without any ask / drop.
 - Nits get one batched question at the end, multi-select.
 - Answer their questions straight. If they ask whether something buys anything and it does not, say it does not.
 
-**Important!** Prefer changes that **reduce** complexity, preferably with reduced line count as an effect. Avoid adding unnecessary layers, indirection, or verbosity, unless there is a critical and likely bug that would be solved by it.
+Prefer changes that reduce complexity, preferably with reduced line count as an effect. Avoid adding unnecessary layers, indirection, or verbosity, unless there is a critical and likely bug that would be solved by it.
 
 ## 2. Draft in the user's voice
 
-- **Two sentences: one observation, one question.** A third has to earn it, a fourth is a rewrite. Dont restate a mechanism the author can read in their own diff, name it and stop ("read-before-mutate, then re-prune on 167"). A restructure proposal is one clause, not a paragraph.
+- **One short sentence or question per comment; an observation plus a question only when the ask needs both.** Anything longer has to earn it. Dont restate a mechanism the author can read in their own diff, name it and stop ("read-before-mutate, then re-prune below"). A restructure proposal is one clause, not a paragraph.
 - **Ask, do not assert.** "Intentional?" "Align?" "Or whats your thoughts?" "...right?" A question invites the author's context; a statement invites defending.
 - **No emdashes. Ever.** Commas, periods, or parens.
 - **Casual and lowercase-ish.** Contractions without apostrophes read natural here: doesnt, thats, havent, isnt. "Hmm," to open a doubt. abit, mby, rn etc.
@@ -36,7 +36,7 @@ The user decides what ships. You supply context and a recommendation.
 - Sparing emoji: 👍 🤔 😄
 - Credit what the PR got right. Vague praise reads as filler.
 
-Try to aim for a single short sentence/question per comment. Avoid over specifics (line numbers etc), be natural (the code "above" etc). Short and sweet over verbosity! People can infer context themselves that is in the code.
+Point at code naturally (the code "above") instead of citing line numbers; the author can infer context that is in the code.
 
 The body should be very short, more often than not it can be absent unless there is something structural about most comments.
 
